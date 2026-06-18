@@ -1,0 +1,79 @@
+Install Composer on Windows
+
+Step 1: Download Composer installer for Windows:
+https://getcomposer.org/Composer-Setup.exe
+
+Step 2: Run the .exe installer. When it asks for PHP path, browse to:
+C:\xampp\php\php.exe
+Click Next → Next → Finish.
+
+Step 3: Close your current Command Prompt and open a new one (important — so PATH refreshes).
+
+Step 4: Navigate to your project and install:
+bash :- cd C:\xampp\htdocs\esarkar
+
+Run this command(terminal): composer install
+
+You should see it downloading phpword and pdfparser into a vendor/ folder.
+
+========================================================================
+
+FIXES if getting errors :
+
+Enable Both Extensions in php.ini
+
+Open C:\xampp\php\php.ini and search for these lines and uncomment them (remove the ;):
+Find:
+
+;extension=gd
+
+Change to:
+extension=gd
+
+Find:
+;extension=zip
+
+Change to:
+extension=zip
+
+Save the file.
+
+Then run this command (ignores both missing extensions):
+bashcomposer install --ignore-platform-req=ext-gd --ignore-platform-req=ext-zip
+
+If php.ini doesn't have those lines at all
+Open C:\xampp\php\php.ini, scroll to the [ExtensionList] or extension= section and add these two lines:
+
+extension=gd
+extension=zip
+
+===========================================================================
+
+Final Message (after succesful installation) : 
+
+Composer Install Successful! 
+All 4 packages installed perfectly:
+
+phpoffice/phpword 1.4.0
+phpoffice/math 0.3.0
+smalot/pdfparser v2.12.5
+symfony/polyfill-mbstring v1.38.2
+
+------------------------------------------------------------------------
+
+Now verify your project structure looks like this:
+E:\New folder\htdocs\esarkar\
+├── index.php
+├── process.php
+├── save.php
+├── db.php
+├── generate_id.php
+├── style.css
+├── app.js
+├── composer.json
+├── composer.lock          ← newly created
+└── vendor\               ← newly created
+    ├── autoload.php
+    ├── phpoffice\
+    ├── smalot\
+    └── symfony\
